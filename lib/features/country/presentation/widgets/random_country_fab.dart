@@ -10,19 +10,20 @@ import '../pages/detail_page.dart';
 
 class RandomCountryFab extends StatelessWidget {
   const RandomCountryFab({super.key});
-
+  static final Random _random = Random();
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CountryCubit, CountryState>(
       buildWhen: (previous, current) =>
           previous.countries.length != current.countries.length,
       builder: (context, state) {
-        if (state.countries.isEmpty) return SizedBox.shrink();
+        if (state.countries.isEmpty) return const SizedBox.shrink();
+
         return FloatingActionButton.extended(
           backgroundColor: AppColors.primaryColor,
           elevation: 4,
           onPressed: () {
-            final randomIndex = Random().nextInt(state.countries.length);
+            final randomIndex = _random.nextInt(state.countries.length);
             final targetCountry = state.countries[randomIndex];
             context.read<CountryCubit>().getCountryDetail(targetCountry.cca3);
             Navigator.push(

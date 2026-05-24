@@ -114,6 +114,19 @@ class CountryCubit extends Cubit<CountryState> {
     );
   }
 
+  void clearSelectedCountry() {
+    emit(
+      CountryState(
+        countries: state.countries,
+        filteredCountries: state.filteredCountries,
+        selectedRegion: state.selectedRegion,
+        searchQuery: state.searchQuery,
+        status: CountryStatus.success,
+        selectedCountry: null,
+      ),
+    );
+  }
+
   void clearError() {
     emit(state.copyWith(status: CountryStatus.initial));
   }

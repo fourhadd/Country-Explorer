@@ -9,7 +9,7 @@ import '../cubit/country_state.dart';
 class RegionFilterSection extends StatelessWidget {
   const RegionFilterSection({super.key});
 
-  final List<String> _regions = const [
+  static const List<String> _regions = [
     'All',
     'Asia',
     'Europe',
@@ -17,7 +17,7 @@ class RegionFilterSection extends StatelessWidget {
     'Americas',
     'Oceania',
   ];
-
+  static const _scrollPhysics = BouncingScrollPhysics();
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CountryCubit, CountryState>(
@@ -25,12 +25,13 @@ class RegionFilterSection extends StatelessWidget {
           previous.selectedRegion != current.selectedRegion,
       builder: (context, state) {
         final currentRegion = state.selectedRegion ?? 'All';
+
         return SizedBox(
           height: 38.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: _regions.length,
-            physics: BouncingScrollPhysics(),
+            physics: _scrollPhysics,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) {
               final regionName = _regions[index];
@@ -45,7 +46,7 @@ class RegionFilterSection extends StatelessWidget {
                   }
                 },
                 child: AnimatedContainer(
-                  duration: Duration(milliseconds: 200),
+                  duration: const Duration(milliseconds: 200),
                   curve: Curves.easeInOut,
                   margin: EdgeInsets.only(right: 12.w),
                   padding: EdgeInsets.symmetric(horizontal: 20.w),

@@ -1,10 +1,10 @@
 // features/country/presentation/pages/home_page.dart
+import 'package:country_explorer/features/country/presentation/widgets/custom_search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/search_bar.dart'; // Əgər fərqli yerdədirsə, yolu dəqiqləşdirin
-import '../cubit/country_cubit.dart'; // Mütləq əlavə edilməlidir
+import '../cubit/country_cubit.dart';
 import '../widgets/country_content_list.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/random_country_fab.dart';
@@ -17,8 +17,8 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBar(),
-      floatingActionButton: RandomCountryFab(),
+      appBar: const CustomAppBar(),
+      floatingActionButton: const RandomCountryFab(),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),

@@ -12,7 +12,7 @@ class ErrorInterceptor extends Interceptor {
         handler.reject(
           DioException(
             requestOptions: err.requestOptions,
-            error: NetworkException(
+            error: const ServerException(
               'Bağlantı vaxtı bitti. İnternet bağlantınızı yoxlayın.',
             ),
             type: err.type,
@@ -32,13 +32,19 @@ class ErrorInterceptor extends Interceptor {
             break;
           case 404:
             handler.reject(
-              _toDioException(err, ServerException('Tapılmadı: $message')),
+              _toDioException(
+                err,
+                ServerException('Məlumat tapılmadı: $message'),
+              ),
             );
             break;
           case 500:
           case 503:
             handler.reject(
-              _toDioException(err, ServerException('Server xətası: $message')),
+              _toDioException(
+                err,
+                ServerException('Server xətası baş verdi: $message'),
+              ),
             );
             break;
           default:
@@ -50,7 +56,7 @@ class ErrorInterceptor extends Interceptor {
         handler.reject(
           DioException(
             requestOptions: err.requestOptions,
-            error: NetworkException('İnternet bağlantısı yoxdur.'),
+            error: const ServerException('İnternet bağlantısı yoxdur.'),
             type: err.type,
           ),
         );
@@ -73,11 +79,15 @@ class ErrorInterceptor extends Interceptor {
   String _extractMessage(DioException e) {
     try {
       final data = e.response?.data;
-      if (data is Map) return data['message'] as String? ?? e.toString();
+      if (data is Map) {
+        return data['message'] as String? ??
+            data['error'] as String? ??
+            'Bilinməyən xəta';
+      }
       if (data is String && data.isNotEmpty) return data;
-      return 'Status: ${e.response?.statusCode}';
+      return 'Status kodu: ${e.response?.statusCode}';
     } catch (_) {
-      return e.toString();
+      return 'Xəta mesajı oxunmadı';
     }
   }
 }
