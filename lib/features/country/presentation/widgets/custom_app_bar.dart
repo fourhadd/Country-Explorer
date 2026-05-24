@@ -1,4 +1,4 @@
-// features/country/presentation/widgets/discovery_app_bar.dart
+// features/country/presentation/widgets/custom_app_bar.dart
 import 'package:country_explorer/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +10,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       leading: IconButton(
         icon: Icon(Icons.menu, color: AppColors.blackColor, size: 28.r),
